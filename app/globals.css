@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cream: #FBF6EC;
+  --wood: #4A3320;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--cream);
+  color: var(--wood);
+  font-feature-settings: "ss01", "ss02", "cv01";
+  overflow-x: hidden;
+}
+
+/* Warm, refined text selection */
+::selection {
+  background-color: rgba(188, 100, 67, 0.22);
+  color: #382517;
+}
+
+/* Slim warm scrollbar */
+::-webkit-scrollbar {
+  width: 11px;
+}
+::-webkit-scrollbar-track {
+  background: #F1E7D6;
+}
+::-webkit-scrollbar-thumb {
+  background: #C8AC83;
+  border-radius: 999px;
+  border: 3px solid #F1E7D6;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #BC6443;
+}
+
+@layer components {
+  /* Eyebrow / kicker label used above section headings */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-[0.72rem] font-semibold uppercase tracking-[0.28em] text-terracotta-600;
+  }
+
+  .section-title {
+    @apply font-serif text-wood-700 leading-[1.05] tracking-[-0.01em];
+  }
+
+  /* Primary warm CTA button */
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full bg-terracotta-600 px-7 py-3.5 text-sm font-semibold tracking-wide text-cream-50 shadow-soft transition-all duration-300 hover:bg-maroon-600 hover:shadow-card active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-wood-500/30 bg-cream-50/40 px-7 py-3.5 text-sm font-semibold tracking-wide text-wood-700 backdrop-blur transition-all duration-300 hover:border-wood-500/60 hover:bg-cream-50/80 active:scale-[0.98];
+  }
+
+  .btn-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-cream-100/40 bg-cream-50/10 px-7 py-3.5 text-sm font-semibold tracking-wide text-cream-50 backdrop-blur transition-all duration-300 hover:bg-cream-50/20 active:scale-[0.98];
+  }
+}
+
+/* Subtle grain texture overlay helper */
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+}
+
+/* Decorative thin divider with a centered diamond */
+.ornament {
+  position: relative;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(132, 64, 39, 0.4), transparent);
+}
+.ornament::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  transform: translate(-50%, -50%) rotate(45deg);
+  background: #BC6443;
+}
